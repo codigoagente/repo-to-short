@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>repo-to-short</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1d1a17; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { height: min(100vh, calc(100vw * 16 / 9)); width: auto; aspect-ratio: 9 / 16; display: block; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+"use strict";
+// REPO-TO-SHORT — 9:16, 24fps, la voz manda: cada escena empieza con su frase (VOICE viene de voice.json).
+// Lo único que se edita aquí es ESCENAS: [id de la línea del guion, nombre de la función de escena, título para el storyboard].
+const ESCENAS = [
+  ['gancho', 'sceneGancho', 'el problema'],
+  ['cta', 'sceneCta', 'la web, escrita a mano'],
+];
+// ---------------------------------------------------------------------------------------------------------------
+const FPS = 24, W = 1080, H = 1920;
+const BPM = 120, BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;
+const VL = (id) => VOICE.lines.find((l) => l.id === id);
+// VW(id, palabra, n): cuándo empieza la n-ésima palabra que empieza por `palabra` en esa línea
+const VW = (id, word, n = 1) => { const L = VL(id); let k = 0; for (const w of L.words) if (w.w.toLowerCase().replace(/[^\p{L}\p{N}.]/gu, '').startsWith(word.toLowerCase()) && ++k === n) return w.t0; return L.t0; };
+const DURATION = VOICE.duration, NFRAMES = Math.round(DURATION * FPS), LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 240, bottom: 420, right: 140 };
+const HAND = '"Caveat", "Ink Free", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive';
+const CX = (W - SAFE.right) / 2;
+const CORTES = ESCENAS.map(([id], i) => (i === 0 ? 0 : Math.max(0, VL(id).t0 - 0.12)));
+const ERA_LIST = ESCENAS.map(([, fn], i) => [CORTES[i], i + 1 < ESCENAS.length ? CORTES[i + 1] : DURATION, () => window[fn]()]);
+const SHOTS = ESCENAS.map(([id, , title], i) => [id, i, ERA_LIST[i][0], ERA_LIST[i][1], title]);
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE,
+  format: 'catalogue',
+  shots: SHOTS.map(([key, era, t0, t1, title], i) => ({ id: i + 1, key, era, t0, t1, title })),
+  cuts: CORTES.slice(1), morphs: [],
+  cues: {},          // scenes.js las rellena con Object.assign(TIMELINE.cues, {...})
+  hits: [],          // tiempos donde la música da un pluck (scenes.js)
+  zooms: {},         // por escena: [[t, z, x, y], ...] (scenes.js), ver camKeys en ca-kit.js
+  acts: [
+    { name: '1 Gancho', role: 'build', t0: 0, t1: CORTES[1] ?? DURATION },
+    { name: '2 Solución', role: 'turn', t0: CORTES[1] ?? 0, t1: CORTES.at(-1) },
+    { name: '3 CTA', role: 'gift', t0: CORTES.at(-1), t1: DURATION },
+  ],
+  board: SHOTS.map(([key, , t0, t1], i) => ({ t: +(t0 + (t1 - t0) * 0.8).toFixed(2), title: key, sound: '', next: SHOTS[i + 1] ? SHOTS[i + 1][0] : 'fin' })),
+  narration: VOICE.lines.map((l) => ({ id: l.id, t0: l.t0, t1: l.t1, text: l.text })),
+};
+window.TIMELINE = TIMELINE;

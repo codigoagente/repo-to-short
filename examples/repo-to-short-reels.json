@@ -1,0 +1,124 @@
+{
+ "id": "repo-to-short",
+ "platform": "facebook",
+ "lang": "es",
+ "brand": {
+  "url": "codigoagente.blog",
+  "titulo": "la guía completa, gratis",
+  "tituloFb": "la guía, gratis"
+ },
+ "assets": {
+  "ejemplos.png": {
+   "src": "shots/ejemplos-reales.png"
+  }
+ },
+ "lines": [
+  {
+   "id": "gancho",
+   "dice": "Tu negocio lanza algo nuevo, y nadie se entera. Pasa mucho.",
+   "muestra": "Tu negocio lanza algo nuevo y nadie se entera. Pasa mucho."
+  },
+  {
+   "id": "que",
+   "dice": "Esta skil convierte la página de tu proyecto en un vídeo corto, para Rils, y para Tik Tok.",
+   "muestra": "Esta skill convierte la página de tu proyecto en un vídeo corto para Reels y para TikTok."
+  },
+  {
+   "id": "como",
+   "dice": "Pone voz, subtítulos grandes y música, y usa capturas reales de tu producto.",
+   "muestra": "Pone voz, subtítulos grandes y música, y usa capturas reales de tu producto."
+  },
+  {
+   "id": "gratis",
+   "dice": "Es gratis, funciona en tu ordenador, y no necesitas saber editar vídeo. Así de simple.",
+   "muestra": "Es gratis, funciona en tu ordenador y no necesitas saber editar vídeo. Así de simple."
+  },
+  {
+   "id": "dato",
+   "dice": "La usamos para los vídeos de más de cien artículos del blog. Funciona.",
+   "muestra": "La usamos para los vídeos de más de 100 artículos del blog. Funciona."
+  },
+  {
+   "id": "cta",
+   "dice": "Te dejo la guía, gratis, en el enlace del primer comentario.",
+   "muestra": "Te dejo la guía, gratis, en el enlace del primer comentario."
+  }
+ ],
+ "scenes": [
+  {
+   "line": "gancho",
+   "type": "titulo",
+   "tag": "¿te pasa?",
+   "lineas": [
+    "Lanzas algo",
+    "y nadie",
+    "se entera"
+   ],
+   "hiLinea": 1,
+   "en": "nadie",
+   "tilde": {
+    "mood": "think",
+    "arms": "up"
+   }
+  },
+  {
+   "line": "que",
+   "type": "captura",
+   "tag": "la solución",
+   "img": "ejemplos.png",
+   "titulo": "de tu web a un vídeo",
+   "bajo": "Reels · TikTok · Shorts",
+   "bajoEn": "Reels",
+   "maxh": 480
+  },
+  {
+   "line": "como",
+   "type": "tarjetas",
+   "tag": "cómo funciona",
+   "titulo": "se hace solo",
+   "sub": "con capturas reales",
+   "subEn": "capturas",
+   "items": [
+    "voz",
+    "subtítulos grandes",
+    "música"
+   ],
+   "en": "voz"
+  },
+  {
+   "line": "gratis",
+   "type": "compara",
+   "tag": "vs editar",
+   "izq": {
+    "titulo": "editor de vídeo",
+    "items": [
+     "horas",
+     "de pago"
+    ],
+    "en": "Es"
+   },
+   "der": {
+    "titulo": "esta skill",
+    "items": [
+     "gratis · en tu PC"
+    ],
+    "en": "gratis"
+   }
+  },
+  {
+   "line": "dato",
+   "type": "numero",
+   "tag": "el dato",
+   "n": 100,
+   "pre": "+",
+   "en": "100",
+   "dur": 0.6,
+   "etiqueta": "artículos con vídeo"
+  },
+  {
+   "line": "cta",
+   "type": "cta_fb"
+  }
+ ],
+ "texts": "# repo-to-short · Facebook Reels (mismo video para TikTok)\n\n**Texto del post (Facebook):**\n🎬 ¿Lanzaste algo nuevo y nadie se enteró?\n\nSe llama repo-to-short: una skill gratuita que convierte la página de tu proyecto en un vídeo vertical para Reels, TikTok y Shorts.\n\nEn resumen:\n✅ Voz, subtítulos grandes y música, sin editar nada\n✅ Usa capturas reales de tu producto\n✅ Gratis y en tu ordenador, sin claves de API\n\nLa guía completa, gratis, en el primer comentario 👇\n\n#ia #marketingdigital #emprendedores\n\n**Primer comentario:**\n📖 Guía completa: https://codigoagente.blog/repo-to-short-skill-shorts-desde-un-repo\n💻 Repositorio: https://github.com/codigoagente/repo-to-short\n\n**TikTok (mismo texto, sin enlaces en el cuerpo; enlace en la bio):**\nHashtags: #ia #emprendedores #tiktoktech\nPrimer comentario: la guía está en el enlace de mi perfil\n"
+}

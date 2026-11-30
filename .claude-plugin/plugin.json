@@ -1,0 +1,9 @@
+{
+  "name": "repo-to-short",
+  "version": "1.0.0",
+  "description": "Turn a GitHub repo, README or post into a 30-second vertical Short with local free voice, subtitles and music. No API keys.",
+  "author": { "name": "codigoagente", "url": "https://codigoagente.blog" },
+  "homepage": "https://github.com/codigoagente/repo-to-short",
+  "license": "MIT",
+  "keywords": ["video", "shorts", "tiktok", "reels", "tts", "skill"]
+}

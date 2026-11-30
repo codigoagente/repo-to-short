@@ -1,0 +1,11 @@
+{
+  "name": "codigoagente",
+  "owner": { "name": "codigoagente", "url": "https://codigoagente.blog" },
+  "plugins": [
+    {
+      "name": "repo-to-short",
+      "source": "./",
+      "description": "Turn a GitHub repo, README or post into a 30-second vertical Short with local free voice, subtitles and music."
+    }
+  ]
+}

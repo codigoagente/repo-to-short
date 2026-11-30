@@ -1,0 +1,166 @@
+{
+ "id": "repo-to-short",
+ "platform": "youtube",
+ "lang": "es",
+ "brand": {
+  "url": "codigoagente.blog",
+  "titulo": "la guía completa, gratis",
+  "tituloFb": "la guía, gratis"
+ },
+ "assets": {
+  "ejemplos.png": {
+   "src": "shots/ejemplos-reales.png"
+  }
+ },
+ "lines": [
+  {
+   "id": "gancho",
+   "dice": "¿Publicaste un proyecto y nadie lo vio? Un vídeo corto lo cambia todo.",
+   "muestra": "¿Publicaste un proyecto y nadie lo vio? Un vídeo corto lo cambia todo."
+  },
+  {
+   "id": "que",
+   "dice": "Se llama Repo tu Short. Es una skil, que convierte cualquier repositorio, en un Short de treinta segundos.",
+   "muestra": "Se llama repo-to-short. Es una skill que convierte cualquier repositorio en un Short de 30 segundos."
+  },
+  {
+   "id": "como",
+   "dice": "Lee el rid mi, saca capturas reales, escribe el guion, y pone voz, subtítulos y música.",
+   "muestra": "Lee el README, saca capturas reales, escribe el guion y pone voz, subtítulos y música."
+  },
+  {
+   "id": "gratis",
+   "dice": "Todo corre en tu equipo: voz gratis, sin claves de a pe i, y sin pagar nada. Muy útil.",
+   "muestra": "Todo corre en tu equipo: voz gratis, sin claves de API y sin pagar nada. Muy útil."
+  },
+  {
+   "id": "dato",
+   "dice": "Con este motor hicimos los vídeos de más de cien posts. Mira esto.",
+   "muestra": "Con este motor hicimos los vídeos de más de 100 posts. Mira esto."
+  },
+  {
+   "id": "prueba",
+   "dice": "La instalas con un comando, y le pides: haz un Short de este repo. Así de fácil.",
+   "muestra": "La instalas con un comando y le pides: haz un Short de este repo. Así de fácil."
+  },
+  {
+   "id": "cta",
+   "dice": "La guía completa, gratis, en código agente punto blog.",
+   "muestra": "La guía completa, gratis, en codigoagente.blog"
+  }
+ ],
+ "scenes": [
+  {
+   "line": "gancho",
+   "type": "titulo",
+   "tag": "¿te pasa?",
+   "lineas": [
+    "¿Publicaste",
+    "un proyecto",
+    "y nadie lo vio?"
+   ],
+   "hiLinea": 2,
+   "en": "nadie",
+   "tilde": {
+    "mood": "think",
+    "arms": "up"
+   }
+  },
+  {
+   "line": "que",
+   "type": "captura",
+   "tag": "la solución",
+   "img": "ejemplos.png",
+   "titulo": "repo-to-short",
+   "bajo": "repo → Short de 30 s",
+   "bajoEn": "Short",
+   "maxh": 480
+  },
+  {
+   "line": "como",
+   "type": "lista",
+   "tag": "cómo funciona",
+   "items": [
+    {
+     "s": "lee el README",
+     "en": "README"
+    },
+    {
+     "s": "capturas reales",
+     "en": "capturas"
+    },
+    {
+     "s": "guion + voz",
+     "en": "guion",
+     "hi": true
+    },
+    {
+     "s": "subtítulos y música",
+     "en": "subtítulos"
+    }
+   ],
+   "isize": 60
+  },
+  {
+   "line": "gratis",
+   "type": "compara",
+   "tag": "vs de pago",
+   "izq": {
+    "titulo": "de pago",
+    "items": [
+     "créditos",
+     "API keys"
+    ],
+    "en": "Todo"
+   },
+   "der": {
+    "titulo": "repo-to-short",
+    "items": [
+     "voz local · MIT"
+    ],
+    "en": "gratis"
+   }
+  },
+  {
+   "line": "dato",
+   "type": "numero",
+   "tag": "el dato",
+   "n": 100,
+   "pre": "+",
+   "en": "100",
+   "dur": 0.6,
+   "etiqueta": "posts con sus vídeos",
+   "extra": "hechos con este motor",
+   "extraEn": "motor"
+  },
+  {
+   "line": "prueba",
+   "type": "terminal",
+   "tag": "pruébalo",
+   "lineas": [
+    {
+     "s": "npx skills add codigoagente/repo-to-short",
+     "prompt": true,
+     "en": "instalas"
+    },
+    {
+     "s": "> haz un Short de este repo",
+     "prompt": true,
+     "en": "haz"
+    },
+    {
+     "s": "✓ shorts/mi-repo/youtube.mp4",
+     "col": "ok",
+     "en": "fácil"
+    }
+   ],
+   "size": 28
+  },
+  {
+   "line": "cta",
+   "type": "cta_yt",
+   "busca": "repo-to-short"
+  }
+ ],
+ "texts": "# repo-to-short · YouTube Shorts\n\n**Título:** repo-to-short: de un repo de GitHub a un Short, gratis\n\n**Descripción:**\nrepo-to-short es una skill open source (MIT) para Claude Code: lee un repo, saca capturas reales y monta un Short de 30 s con voz local gratuita, subtítulos y música. Sin claves de API.\nGuía completa: https://codigoagente.blog/repo-to-short-skill-shorts-desde-un-repo\n\n**Hashtags:** #claudecode #opensource #shorts\n\n**Comentario fijado:**\n📖 Guía completa, gratis: https://codigoagente.blog/repo-to-short-skill-shorts-desde-un-repo\n💻 Repo: https://github.com/codigoagente/repo-to-short\n"
+}

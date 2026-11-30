@@ -1,0 +1,10 @@
+{
+  "name": "ID-platform",
+  "title": "Short",
+  "format": { "width": 1080, "height": 1920, "fps": 24, "bpm": 120 },
+  "storyFormat": "voz que manda, cortes en cada frase",
+  "style": "dark",
+  "scenes": ["src/recetas.js", "src/scenes.js"],
+  "voice": { "file": "voice/voice.wav", "music": -14 },
+  "review": { "safe": { "top": 240, "bottom": 420, "right": 140 }, "refs": {} }
+}
